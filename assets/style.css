@@ -1,0 +1,131 @@
+:root{
+  --ink:#1b1b1b;
+  --muted:#6f6f6f;
+  --line:#e7e2de;
+  --accent:#b23a5b;
+  --bg:#ffffff;
+  --soft:#faf7f5;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink);background:var(--bg);
+  font-size:16px;line-height:1.9;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:"Noto Serif JP",serif}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+}
+.site-header .inner{
+  max-width:1120px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{font-family:"Noto Serif JP",serif;font-weight:700;font-size:22px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent)}
+.site-nav{display:flex;gap:26px;font-size:13px;letter-spacing:.08em}
+.site-nav a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.site-nav a:hover{color:var(--accent)}
+@media(max-width:640px){
+  .site-header .inner{flex-wrap:wrap;padding:12px 16px;row-gap:8px}
+  .site-nav{gap:18px;font-size:12px;flex-wrap:wrap}
+  .logo{font-size:19px}
+}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:28px 20px 0}
+.hero figure{position:relative}
+.hero img{width:100%;height:min(62vh,560px);object-fit:cover}
+.hero .copy{padding:44px 0 8px;max-width:760px}
+.hero h1{
+  font-family:"Noto Serif JP",serif;font-weight:700;
+  font-size:clamp(34px,6vw,58px);line-height:1.35;letter-spacing:.02em;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin-top:18px;color:var(--muted);font-size:16px;max-width:620px}
+.credit{font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.05em}
+
+/* sections */
+.section{max-width:1120px;margin:0 auto;padding:72px 20px 0}
+.section-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.section-head .no{font-family:"Noto Serif JP",serif;color:var(--accent);font-size:14px;letter-spacing:.2em}
+.section-head h2{font-family:"Noto Serif JP",serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:.03em}
+.section .lead{margin-top:20px;color:var(--muted);max-width:680px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{text-decoration:none;display:block;background:var(--bg)}
+.card img{width:100%;height:230px;object-fit:cover}
+.card .tag{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:2px 10px}
+.card h3{font-family:"Noto Serif JP",serif;font-size:20px;font-weight:700;margin-top:10px;line-height:1.5}
+.card p{color:var(--muted);font-size:14px;margin-top:6px}
+.card .more{margin-top:10px;font-size:13px;letter-spacing:.1em}
+.card .more::after{content:" →";color:var(--accent)}
+
+/* role split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;border:1px solid var(--line)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split>div{padding:36px 32px}
+.split>div+div{border-left:1px solid var(--line)}
+@media(max-width:860px){.split>div+div{border-left:none;border-top:1px solid var(--line)}}
+.split .brand{font-family:"Noto Serif JP",serif;font-size:22px;font-weight:700}
+.split .brand span{color:var(--accent)}
+.split .role{margin-top:8px;font-size:15px}
+.split .desc{margin-top:10px;color:var(--muted);font-size:14px}
+.split a.btn{margin-top:18px}
+
+/* buttons */
+a.btn{
+  display:inline-block;background:var(--ink);color:#fff;text-decoration:none;
+  padding:13px 28px;font-size:14px;letter-spacing:.1em;
+}
+a.btn:hover{background:var(--accent)}
+a.btn.accent{background:var(--accent)}
+a.btn.accent:hover{background:var(--ink)}
+
+/* article */
+.article{max-width:760px;margin:0 auto;padding:36px 20px 0}
+.article .tag{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:2px 10px}
+.article h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,4.6vw,40px);font-weight:700;line-height:1.5;margin-top:18px}
+.article .dek{margin-top:16px;color:var(--muted)}
+.article figure{margin:36px -40px 0}
+@media(max-width:860px){.article figure{margin:32px 0 0}}
+.article figure img{width:100%;max-height:480px;object-fit:cover}
+.article h2{font-family:"Noto Serif JP",serif;font-size:24px;font-weight:700;margin:52px 0 14px;padding-left:14px;border-left:4px solid var(--accent)}
+.article p{margin-top:14px}
+.article ul{margin:14px 0 0 1.2em}
+.article li{margin-top:6px}
+.point{background:var(--soft);border:1px solid var(--line);padding:24px 26px;margin-top:28px}
+.point .pt{font-family:"Noto Serif JP",serif;font-weight:700}
+.point p{margin-top:8px;font-size:15px}
+
+/* product (final stage only) */
+.kimeru{margin-top:64px;border-top:2px solid var(--ink);padding-top:28px}
+.kimeru .kh{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.kimeru h2{border:none;padding:0;margin:10px 0 6px;font-size:26px}
+.product{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-top:24px;border:1px solid var(--line);padding:24px}
+@media(max-width:640px){.product{grid-template-columns:1fr}}
+.product img{width:100%;height:220px;object-fit:contain;background:#fff}
+.product .pname{font-family:"Noto Serif JP",serif;font-size:19px;font-weight:700;line-height:1.6}
+.product .price{margin-top:12px;font-size:26px;font-weight:700}
+.product .price small{font-size:13px;color:var(--muted);font-weight:400}
+.product .src{font-size:12px;color:var(--muted);margin-top:4px}
+.product .pdesc{margin-top:12px;font-size:14px;color:#3d3d3d}
+.product .btn{margin-top:18px}
+.pr{margin-top:16px;font-size:11px;color:var(--muted)}
+
+/* footer */
+.site-footer{margin-top:96px;border-top:1px solid var(--line);background:var(--soft)}
+.site-footer .inner{max-width:1120px;margin:0 auto;padding:44px 20px 56px}
+.site-footer .logo{font-size:19px}
+.site-footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.site-footer nav a{text-decoration:none}
+.site-footer nav a:hover{color:var(--accent)}
+.site-footer .fine{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.8}

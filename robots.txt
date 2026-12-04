@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reiclam.github.io/otona-kawaii/sitemap.xml
