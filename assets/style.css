@@ -41,7 +41,7 @@ a{color:inherit}
 /* hero */
 .hero{max-width:1120px;margin:0 auto;padding:28px 20px 0}
 .hero figure{position:relative}
-.hero img{width:100%;height:min(62vh,560px);object-fit:cover}
+.hero img{width:100%;height:min(44vh,400px);object-fit:cover;object-position:50% 68%}
 .hero .copy{padding:44px 0 8px;max-width:760px}
 .hero h1{
   font-family:"Noto Serif JP",serif;font-weight:700;
