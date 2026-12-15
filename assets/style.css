@@ -149,3 +149,9 @@ a.btn.accent:hover{background:var(--ink)}
   .scenes a+a{padding-left:10px}
   .scenes .s-desc{display:none}
 }
+
+/* 2026-12-16: two-card row + new card crops */
+.cards2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.card img.crop-warm{object-position:50% 42%}
+.card img.crop-sofa{object-position:50% 30%}
