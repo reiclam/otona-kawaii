@@ -155,3 +155,15 @@ a.btn.accent:hover{background:var(--ink)}
 @media(max-width:860px){.cards2{grid-template-columns:1fr}}
 .card img.crop-warm{object-position:50% 42%}
 .card img.crop-sofa{object-position:50% 30%}
+
+/* 2026-12-16 kurashi-check diagnostic */
+.check{border:2px solid var(--ink);padding:28px 26px;margin-top:28px}
+.check-step{font-family:"Noto Serif JP",serif;font-weight:700;margin-top:26px}
+.check-step:first-child{margin-top:0}
+.check-opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.check-opts button{appearance:none;background:#fff;border:1px solid var(--ink);color:var(--ink);padding:12px 18px;font-size:15px;cursor:pointer;font-family:inherit}
+.check-opts button:hover{border-color:var(--accent);color:var(--accent)}
+.check-opts button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.check-result{margin-top:28px;background:var(--soft);border:1px solid var(--line);padding:24px 26px}
+.check-verdict{font-family:"Noto Serif JP",serif;font-weight:700;font-size:20px}
+.check-hint{margin-top:18px;font-size:13px;color:var(--muted)}

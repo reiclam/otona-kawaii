@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>大人でも、キャラクターを好きでいていい。｜OTONA KAWAII.</title>
-<meta name="description" content="「子どもっぽく見えない？」その迷いに、正面から答えます。年齢に合う色と大きさ、職場で持てる形、そして買う前に自分の暮らしに入るかを考える3つの問い。">
+<meta name="description" content="「子どもっぽく見えない？」その迷いに、正面から答えます。年齢に合う色と大きさ、職場で持てる形、そして買う前に自分の暮らしに入るかをタップで診断する「暮らしに入るか診断」。">
 <link rel="canonical" href="https://reiclam.com/otona-kawaii/niau/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OTONA KAWAII.">
@@ -70,6 +70,76 @@
     <p>①置き場・使い道は、今日の暮らしの中に具体的にあるか　②いま持っているものと色がそろうか　③1か月後も、毎日目に入る場所に置いておきたいか</p>
   </div>
   <p>3つとも通ったら、あとは値段と発売日を確認して決めるだけです。その確認は姉妹メディアの仕事です。</p>
+
+  <h2 id="kurashi-check">暮らしに入るか診断</h2>
+  <p>読みものだけでは終わらせません。買いたいものを思い浮かべて、場面と3つの問いにタップで答えてください。結論はその場で返します。入力欄はありません。</p>
+
+  <div class="check" id="check-box">
+    <p class="check-step">1　どこで使いますか</p>
+    <div class="check-opts" data-group="scene">
+      <button type="button" data-value="desk">デスクに置く</button>
+      <button type="button" data-value="room">部屋に置く・飾る</button>
+      <button type="button" data-value="carry">持ち歩く</button>
+    </div>
+    <p class="check-step">2　置き場・使い道は、今日の暮らしの中に具体的にありますか</p>
+    <div class="check-opts" data-group="q1">
+      <button type="button" data-value="yes">ある</button>
+      <button type="button" data-value="yet">まだ決まっていない</button>
+      <button type="button" data-value="no">ない</button>
+    </div>
+    <p class="check-step">3　いま持っているものと、色はそろいますか</p>
+    <div class="check-opts" data-group="q2">
+      <button type="button" data-value="yes">そろう</button>
+      <button type="button" data-value="yet">合わせればそろう</button>
+      <button type="button" data-value="no">そろわない</button>
+    </div>
+    <p class="check-step">4　1か月後も、毎日目に入る場所に置いておきたいですか</p>
+    <div class="check-opts" data-group="q3">
+      <button type="button" data-value="yes">置いておきたい</button>
+      <button type="button" data-value="yet">分からない</button>
+      <button type="button" data-value="no">思わない</button>
+    </div>
+    <div class="check-result" id="check-result" hidden>
+      <p class="check-verdict" id="check-verdict"></p>
+      <p id="check-detail"></p>
+      <p id="check-next"></p>
+    </div>
+    <p class="check-hint" id="check-hint">場面と3つの問い、全部に答えると結論が出ます。</p>
+  </div>
+  <script>
+  (function(){
+    var state={};
+    var box=document.getElementById('check-box');
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var wrap=b.parentElement, group=wrap.getAttribute('data-group');
+      wrap.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); state[group]=b.getAttribute('data-value');
+      show();
+    });
+    function show(){
+      if(!(state.scene&&state.q1&&state.q2&&state.q3)) return;
+      var v=document.getElementById('check-verdict'), d=document.getElementById('check-detail'), n=document.getElementById('check-next'), r=document.getElementById('check-result');
+      var sceneName={desk:'デスク',room:'部屋',carry:'持ち歩き'}[state.scene];
+      r.hidden=false;
+      document.getElementById('check-hint').textContent='もう一度選び直すと、結論も変わります。';
+      if(state.q1==='no'||state.q3==='no'){
+        v.textContent='結論：今回は入れないのが正解です';
+        d.textContent=sceneName+'に置き場・使い道が決まらないもの、1か月後の自分が望まないものは、買ってもしまい込むだけです。買わないことも、立派な結論です。';
+        n.innerHTML='次は <a href="../tsuzukeru/">続け方「買わないという結論」</a> へ。今あるものを、気持ちよく続ける方法があります。';
+      } else if(state.q1==='yet'||state.q2==='no'||state.q2==='yet'||state.q3==='yet'){
+        v.textContent='結論：入れ替えたら入ります';
+        d.textContent=sceneName+'に入る余地はあります。ただし今のまま増やすのではなく、先に置き場を1つ決めて、同じ場所のものを1つしまう・譲るなど、入れ替えにしてからにしてください。色がそろわない場合は、色をそろえた形で選び直すのが先です。';
+        n.innerHTML='次は <a href="../room/">部屋「しまう・入れ替える」</a> へ。入れ替えが決まったら、もう一度この診断をどうぞ。';
+      } else {
+        v.textContent='結論：暮らしに入ります';
+        d.textContent=sceneName+'の置き場があり、色がそろい、1か月後も目に入る場所に置きたい。3つとも通っています。あとは値段と発売日を確認して決めるだけです。';
+        n.innerHTML='次は値段と発売日の確認へ。下の「買うと決めたら、KIDULTIAで確認」から進めます。';
+      }
+      r.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+  })();
+  </script>
 
   <section class="kimeru">
     <p class="kh">決める段階 ― 値段と発売日の確認は</p>
