@@ -41,8 +41,8 @@ a{color:inherit}
 /* hero */
 .hero{max-width:1120px;margin:0 auto;padding:28px 20px 0}
 .hero figure{position:relative}
-.hero img{width:100%;height:min(44vh,400px);object-fit:cover;object-position:50% 68%}
-.hero .copy{padding:44px 0 8px;max-width:760px}
+.hero img{width:100%;height:min(36vh,330px);object-fit:cover;object-position:50% 68%}
+.hero .copy{padding:26px 0 8px;max-width:760px}
 .hero h1{
   font-family:"Noto Serif JP",serif;font-weight:700;
   font-size:clamp(34px,6vw,58px);line-height:1.35;letter-spacing:.02em;
@@ -144,7 +144,7 @@ a.btn.accent:hover{background:var(--ink)}
 .card img.crop-pen{object-position:78% 50%}
 @media(max-width:640px){
   .hero{padding-top:26px}
-  .hero img{height:300px}
+  .hero img{height:240px}
   .scenes a{font-size:14px;padding:10px 8px 8px 0}
   .scenes a+a{padding-left:10px}
   .scenes .s-desc{display:none}
